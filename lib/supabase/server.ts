@@ -1,8 +1,6 @@
 import { type CookieOptions, createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
-
 import { config } from '@/config'
-
 import type { Database } from './database.types'
 
 export async function createClient() {
@@ -16,7 +14,9 @@ export async function createClient() {
       setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))
-        } catch {}
+        } catch {
+          // Server Components can't set cookies; proxy.ts refreshes the session
+        }
       },
     },
   })

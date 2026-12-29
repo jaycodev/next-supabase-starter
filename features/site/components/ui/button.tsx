@@ -1,8 +1,7 @@
 import Link from 'next/link'
-
 import { cn } from '@/lib/utils'
 
-interface ButtonProps {
+type ButtonProps = {
   variant?: 'primary' | 'outline' | 'ghost'
   size?: 'sm' | 'md' | 'lg'
   href?: string
@@ -32,7 +31,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-all outline-none cursor-pointer',
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-all outline-none',
     variants[variant],
     sizes[size],
     className

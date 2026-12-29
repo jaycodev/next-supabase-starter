@@ -1,9 +1,7 @@
 'use client'
 
 import { createBrowserClient } from '@supabase/ssr'
-
 import { config } from '@/config'
-
 import type { Database } from './database.types'
 
 let client: ReturnType<typeof createBrowserClient<Database>> | null = null

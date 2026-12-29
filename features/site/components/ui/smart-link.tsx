@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-interface SmartLinkProps {
+type SmartLinkProps = {
   href: string
   className?: string
   onClick?: () => void

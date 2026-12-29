@@ -20,7 +20,6 @@
     ],
     "paths": {
       "@site/*": ["./features/site/*"],
-      "@admin/*": ["./features/admin/*"],
       "@auth/*": ["./features/auth/*"],
       "@/*": ["./*"]
     }

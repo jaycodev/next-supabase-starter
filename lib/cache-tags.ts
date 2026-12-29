@@ -2,7 +2,7 @@
  * Cache tags for site revalidation — one per site-read table.
  *
  * Add a tag here when a table feeds the public site, then pass it to
- * `revalidateSiteCache([cacheTags.xxx])` from the resource form's onSubmit.
+ * `revalidateSiteCache([cacheTags.xxx])` after changing its data.
  *
  * Example:
  *   export const cacheTags = {

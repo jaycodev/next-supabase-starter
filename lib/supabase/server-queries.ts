@@ -1,5 +1,4 @@
 import { unstable_cache } from 'next/cache'
-
 import { publicClient } from './public-client'
 
 const ONE_HOUR = 60 * 60

@@ -6,5 +6,5 @@
 -- EXAMPLE (matches the commented table in the baseline migration):
 --
 -- insert into public.example_items (title, body)
--- values ('Welcome', 'Replace this content from the admin panel.')
+-- values ('Welcome', 'Replace this content with your own.')
 -- on conflict do nothing;

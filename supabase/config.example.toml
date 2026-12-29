@@ -1,5 +1,5 @@
 # Project ref must be set via `supabase link --project-ref <ref>` (writes to .temp).
-project_id = "your-app"
+project_id = "next-supabase-starter"
 
 [api]
 enabled = true
@@ -24,9 +24,9 @@ file_size_limit = "50MiB"
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://localhost:3000/admin"]
+additional_redirect_urls = ["http://localhost:3000/account"]
 jwt_expiry = 3600
-enable_signup = false  # admin-only; create users from Studio or CLI
+enable_signup = false # create users from Studio or CLI
 
 [auth.email]
 enable_signup = false

@@ -1,6 +1,5 @@
 import { type CookieOptions, createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
-
 import { config as appConfig } from '@/config'
 
 export async function proxy(request: NextRequest) {
@@ -30,18 +29,17 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   const { pathname } = request.nextUrl
-  const isAdminArea = pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')
 
-  if (isAdminArea && !user) {
+  if (pathname.startsWith('/account') && !user) {
     const url = request.nextUrl.clone()
-    url.pathname = '/admin/login'
+    url.pathname = '/login'
     url.searchParams.set('redirect', pathname)
     return NextResponse.redirect(url)
   }
 
-  if (pathname === '/admin/login' && user) {
+  if (pathname === '/login' && user) {
     const url = request.nextUrl.clone()
-    url.pathname = '/admin'
+    url.pathname = '/account'
     url.searchParams.delete('redirect')
     return NextResponse.redirect(url)
   }
@@ -50,5 +48,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/account/:path*', '/login'],
 }

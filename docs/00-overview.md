@@ -1,51 +1,20 @@
 # 00 — Overview
 
-## What this starter is
-
 A reusable base for projects that need:
 
-- a **marketing site** rendered statically (with ISR);
-- an **admin CMS** that edits the site's content live;
-- **Supabase** as the database / auth provider (**optional** — the app runs without it; see `10-supabase-optional.md`);
-- **Cloudinary** for media.
+- a **public site** rendered statically, with ISR;
+- **sign-in** with email and password;
+- **Supabase** as the database and auth provider (optional, see [07](./07-supabase-optional.md)).
 
-Extracted from production use. Business-specific sections were removed; only the architectural pieces and the patterns to extend them are kept.
-
-## Mental model
-
-```
-┌──────────────────────────────────────────────────────────┐
-│  app/(site)        →  force-static, reads via         │
-│                          lib/supabase/server-queries.ts  │
-│                          (unstable_cache + tags)          │
-│                                                          │
-│  app/admin/(panel)    →  force-dynamic, mutates via      │
-│                          features/admin/api/<resource>.ts│
-│                          → revalidateTag → site       │
-│                          regenerates next request        │
-└──────────────────────────────────────────────────────────┘
-                              ↑
-                              │ Supabase RLS:
-                              │ public_read + auth_all
-                              ▼
-                       supabase/migrations/*.sql
-```
-
-Two render modes, one DB. The admin writes, tags get invalidated, the site rebuilds the affected page on the next visit.
+There is no admin panel: `/account` is a minimal protected page to replace with your own.
 
 ## Layers
 
 | Layer | Where | Purpose |
 |---|---|---|
-| Routes | `app/` | App Router pages, route groups for site vs admin |
-| Features | `features/{admin,site,auth}/` | All business UI lives here, grouped by domain |
-| Shared UI | `components/ui/` | shadcn primitives, used by both halves |
-| Data | `lib/supabase/` | Server/browser/public clients + cached queries |
-| Config | `config/`, `features/admin/config/` | Env, routes, sidebar |
+| Routes | `app/(site)`, `app/(app)` | Public site and signed-in area |
+| Features | `features/{site,auth}/` | UI and actions, grouped by domain |
+| Shared UI | `components/ui/` | shadcn/ui primitives; add more with `pnpm exec shadcn add <name>` |
+| Data | `lib/supabase/` | Server, browser and public clients + cached queries |
+| Config | `config/` | Environment access |
 | DB | `supabase/migrations/` | Versioned SQL, single source of truth |
-| Docs | `docs/` | This guide |
-
-## Next reads
-
-- `01-setup.md` — boot the project end-to-end.
-- `03-add-resource.md` — the most common task: adding a new editable section.

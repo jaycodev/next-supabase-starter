@@ -1,6 +1,5 @@
-import NextTopLoader from 'nextjs-toploader'
 import type { ReactNode } from 'react'
-
+import NextTopLoader from 'nextjs-toploader'
 import './globals.css'
 
 import '@fontsource-variable/onest'

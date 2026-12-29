@@ -1,5 +1,4 @@
 import { FileText } from 'lucide-react'
-
 import { Button } from '@site/components/ui/button'
 
 export default function Home() {
@@ -100,7 +99,7 @@ export default function Home() {
       </div>
 
       <div className="relative mx-auto max-w-xl space-y-4 text-center">
-        <h2 className="text-2xl font-bold">Welcome to your Next.js + Supabase Admin starter!</h2>
+        <h2 className="text-2xl font-bold">Welcome to your Next.js + Supabase starter!</h2>
         <p className="text-sm text-white/70 sm:text-base">
           This is a clean starter template. Start building your project by editing{' '}
           <code className="rounded bg-white/10 px-1 py-0.5 font-semibold">app/(site)/page.tsx</code>
@@ -110,7 +109,7 @@ export default function Home() {
 
       <div className="relative flex flex-wrap justify-center gap-4">
         <Button
-          href="https://github.com/jayvidev/next-supabase-admin-starter"
+          href="https://github.com/jaycodev/next-supabase-starter"
           target="_blank"
           rel="noopener noreferrer"
           size="sm"
@@ -124,7 +123,7 @@ export default function Home() {
           GitHub
         </Button>
         <Button
-          href="https://github.com/jayvidev/next-supabase-admin-starter/tree/main/docs"
+          href="https://github.com/jaycodev/next-supabase-starter/tree/main/docs"
           target="_blank"
           rel="noopener noreferrer"
           variant="outline"

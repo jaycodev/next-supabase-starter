@@ -1,8 +1,7 @@
 'use client'
 
-import * as React from 'react'
-
 import { Label as LabelPrimitive, Slot } from 'radix-ui'
+import * as React from 'react'
 import {
   Controller,
   type ControllerProps,
@@ -12,9 +11,7 @@ import {
   useFormContext,
   useFormState,
 } from 'react-hook-form'
-
 import { cn } from '@/lib/utils'
-
 import { Label } from './label'
 
 const Form = FormProvider
@@ -75,7 +72,7 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div data-slot="form-item" className={cn('grid gap-2 content-start', className)} {...props} />
+      <div data-slot="form-item" className={cn('grid content-start gap-2', className)} {...props} />
     </FormItemContext.Provider>
   )
 }
@@ -122,7 +119,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn('text-muted-foreground text-xs', className)}
+      className={cn('text-xs text-muted-foreground', className)}
       {...props}
     />
   )
@@ -140,7 +137,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn('text-destructive text-xs', className)}
+      className={cn('text-xs text-destructive', className)}
       {...props}
     >
       {body}
